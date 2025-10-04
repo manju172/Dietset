@@ -12,26 +12,46 @@ st.set_page_config(page_title="7-Day Work Diet Planner", layout="wide")
 st.title("7-Day Work Diet Planner")
 
 # --- Sidebar Inputs ---
-st.sidebar.header("User Preferences")
+st.sidebar.header("User Profile")
+name = st.sidebar.text_input("Name", "User")
+age = st.sidebar.number_input("Age", min_value=10, max_value=100, value=25)
+gender = st.sidebar.selectbox("Gender", ["Male", "Female", "Other"])
+weight = st.sidebar.number_input("Weight (kg)", min_value=30, max_value=200, value=70)
+height = st.sidebar.number_input("Height (cm)", min_value=120, max_value=220, value=170)
+activity = st.sidebar.selectbox("Activity Level", ["Sedentary", "Light", "Moderate", "Active"])
 calories = st.sidebar.number_input("Daily Calories Goal", min_value=1000, max_value=4000, value=2000, step=100)
 diet_type = st.sidebar.selectbox("Diet Type", ["Balanced", "Vegetarian", "Vegan", "Keto", "Low-Carb"])
 allergies = st.sidebar.text_input("Allergies (comma-separated)")
 
 # --- Functions ---
-def generate_diet_plan(calories, diet_type, allergies):
+def generate_diet_plan(name, age, gender, weight, height, activity, calories, diet_type, allergies):
     prompt = f"""
-    Create a 7-day work diet plan for a {diet_type} diet with {calories} calories/day for one person.
-    Exclude these ingredients: {allergies}.
-    Provide meals for Breakfast, Lunch, Snack, Dinner for each day with approximate calories and macros (Protein, Carbs, Fat).
-    Format as:
-    Day 1
-    Breakfast: name (Calories: , Protein: , Carbs: , Fat: )
-    Lunch: ...
+    Create a 7-day personalized work diet plan for the following person:
+
+    Name: {name}
+    Age: {age}
+    Gender: {gender}
+    Weight: {weight} kg
+    Height: {height} cm
+    Activity Level: {activity}
+    Daily Calories Goal: {calories}
+    Diet Type: {diet_type}
+    Allergies/Restrictions: {allergies if allergies else "None"}
+
+    Requirements:
+    - Provide Breakfast, Lunch, Snack, Dinner for each day
+    - Include approximate calories and macros (Protein, Carbs, Fat) per meal
+    - Avoid foods that conflict with allergies
+    - Keep it simple and clear
+    - Format as:
+      Day 1
+      Breakfast: name (Calories: , Protein: , Carbs: , Fat: )
+      Lunch: ...
     """
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=1200
+        max_tokens=1500
     )
     return response.choices[0].message.content
 
@@ -79,7 +99,7 @@ def create_pdf(plan_dict, grocery_list=None, filename="7_day_meal_plan.pdf"):
 # --- Generate Diet Plan ---
 if st.button("Generate 7-Day Meal Plan"):
     with st.spinner("Generating your diet plan..."):
-        plan_text = generate_diet_plan(calories, diet_type, allergies)
+        plan_text = generate_diet_plan(name, age, gender, weight, height, activity, calories, diet_type, allergies)
         st.session_state['plan_text'] = plan_text
         st.success("Meal Plan Generated!")
 
