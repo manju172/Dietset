@@ -136,7 +136,7 @@ if st.button("Generate Grocery List"):
             messages=[{"role": "user", "content": prompt_grocery}],
             max_tokens=300
         )
-        grocery_text = grocery_response.choices[0].message["content"]
+        grocery_text = grocery_response.choices[0].message.content
         st.session_state['grocery_list'] = grocery_text
         st.subheader("Grocery List")
         st.text(grocery_text)
