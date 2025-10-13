@@ -26,7 +26,7 @@ allergies = st.sidebar.text_input("Allergies (comma-separated)")
 # --- Functions ---
 def generate_diet_plan(name, age, gender, weight, height, activity, calories, diet_type, allergies):
     prompt = f"""
-    Create a 7-day personalized work diet plan for the following person:
+    Create a 7-day personalized work diet plan for the following person: and say their name at first
 
     Name: {name}
     Age: {age}
