@@ -6,7 +6,7 @@ from groq import Groq
 from fpdf import FPDF
 
 # Initialize Groq client
-client = Groq(api_key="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")
+client = Groq(api_key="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")
 
 st.set_page_config(page_title="7-Day Work Diet Planner", layout="wide")
 st.title("7-Day Work Diet Planner")
